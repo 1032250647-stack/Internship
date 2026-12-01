@@ -1,0 +1,12 @@
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         version="6.0">
+
+    <display-name>ServletProject</display-name>
+
+    <context-param>
+        <param-name>appName</param-name>
+        <param-value>Library Portal</param-value>
+    </context-param>
+
+</web-app>
