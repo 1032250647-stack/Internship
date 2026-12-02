@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>BookStore - Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eeeaf8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            width: 360px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #55438c;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #6254a4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #493b83;
+        }
+
+        .remember {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>BookStore</h1>
+        <p>Your favourite place for books!</p>
+
+        <div id="error" class="error"></div>
+
+        <form action="login" method="post">
+
+            <label>Username</label>
+            <input type="text" id="username"
+                   name="username"
+                   placeholder="Enter username"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required>
+
+            <div class="remember">
+                <input type="checkbox" name="remember" value="yes">
+                Remember my username
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        // Display saved username from cookie
+        let saved = document.cookie
+            .split("; ")
+            .find(row => row.startsWith("savedUser="));
+
+        if (saved) {
+            document.getElementById("username").value =
+                decodeURIComponent(saved.substring(10));
+        }
+
+        // Display login error if present
+        if (new URLSearchParams(window.location.search).get("error")) {
+            document.getElementById("error").innerText =
+                "Invalid username or password!";
+        }
+    </script>
+
+</body>
+</html>
+
