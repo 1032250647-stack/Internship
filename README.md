@@ -1,39 +1,48 @@
 # Internship Repository
 
-Structured repository for internship **assignments** and **projects**, organized by day (`day1`, `day2`, ...).
+Structured repository for internship **practice problems** and **projects**, organized by day (`day1`, `day2`, ...).
 
 ## Directory Structure
 
 ```text
 .
-├── assignments/
-│   ├── day1/          # Day 1 assignments (to be added)
-│   └── day2/          # Day 2: Java Servlet practice examples (Maven WAR project)
+├── practice-problems/
+│   ├── day1/          # Day 1 practice problems (to be added)
+│   ├── day2/          # Day 2: Java Servlet practice examples (Maven WAR project)
+│   ├── day3/          # Day 3: JSP, EL, JSTL, and custom tags (Maven WAR project)
+│   └── day4/          # Day 4: HTML, DOM, AJAX, and jQuery practice examples
 ├── projects/
-│   ├── day1/          # Day 1 projects
-│   └── day2/          # Add future days as day2/, day3/, ...
+│   ├── day1/          # Day 1: LibraryManagementSystem
+│   ├── day2/          # Day 2: bookStore (Maven WAR project)
+│   ├── day3/          # Day 3: MarksCalculator & StudentRegistration
+│   └── day4/          # Day 4: miniproject.html
 ├── .gitignore
 └── README.md
 ```
 
 ## Day-by-Day Index
 
-### Assignments
-- **`assignments/day1/`** — Ready for Day 1 assignment files.
-- **`assignments/day2/`** — Jakarta Servlet 6.0 / Java 17 Maven WAR project (`ServletProject`) containing servlet examples (`HelloServlet`, `LifeCycleServlet`, `LoginServlet`, `RegisterServlet`, `ActiveUsersServlet`, `AppListener`, etc.), `web.xml`, `login.jsp`, and `register.html`.
+### Practice Problems
+- **`practice-problems/day1/`** — Ready for Day 1 practice problem files.
+- **`practice-problems/day2/`** — Jakarta Servlet 6.0 / Java 17 Maven WAR project (`ServletProject`) containing servlet examples (`HelloServlet`, `LifeCycleServlet`, `LoginServlet`, `RegisterServlet`, `ActiveUsersServlet`, `AppListener`, etc.), `web.xml`, `login.jsp`, and `register.html`.
+- **`practice-problems/day3/`** — JSP, Expression Language, JSTL, custom tags (`welcome.tag`), `web.xml`, and `pom.xml`.
+- **`practice-problems/day4/`** — HTML, DOM manipulation, events, AJAX, and jQuery practice pages (`index.html`, `dom.html`, `ajax.html`, `todolist.html`, etc.).
 
 ### Projects
-- **`projects/day1/`** — Ready for Day 1 project files.
+- **`projects/day1/`** — `LibraryManagementSystem` (Java CLI application).
+- **`projects/day2/`** — `bookStore` (Maven WAR project with filters, listener, model, and servlets).
+- **`projects/day3/`** — `MarksCalculator` and `StudentRegistration` (Maven WAR projects).
+- **`projects/day4/`** — `miniproject.html`.
 
 ## Adding New Days
 
-When starting a new internship day (for example, Day 3):
+When starting a new internship day (for example, Day 5):
 
-1. Create `assignments/day3/` and/or `projects/day3/`.
-2. Add your project or assignment files inside the corresponding day folder.
+1. Create `practice-problems/day5/` and/or `projects/day5/`.
+2. Add your practice problem or project files inside the corresponding day folder.
 3. Commit and push from your local clone:
    ```bash
    git add .
-   git commit -m "Add day3 assignment/project"
+   git commit -m "Add day5 practice problems/project"
    git push
    ```
