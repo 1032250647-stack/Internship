@@ -1,6 +1,6 @@
 # Internship Repository
 
-Structured repository for internship **practice problems** and **projects**, organized by day (`day1`, `day2`, ...).
+Structured repository for internship **practice problems** and **assignments**, organized by day (`day1`, `day2`, ...).
 
 ## Directory Structure
 
@@ -11,7 +11,7 @@ Structured repository for internship **practice problems** and **projects**, org
 │   ├── day2/          # Day 2: Java Servlet practice examples (Maven WAR project)
 │   ├── day3/          # Day 3: JSP, EL, JSTL, and custom tags (Maven WAR project)
 │   └── day4/          # Day 4: HTML, DOM, AJAX, and jQuery practice examples
-├── projects/
+├── assignments/
 │   ├── day1/          # Day 1: LibraryManagementSystem
 │   ├── day2/          # Day 2: bookStore (Maven WAR project)
 │   ├── day3/          # Day 3: MarksCalculator & StudentRegistration
@@ -28,21 +28,21 @@ Structured repository for internship **practice problems** and **projects**, org
 - **`practice-problems/day3/`** — JSP, Expression Language, JSTL, custom tags (`welcome.tag`), `web.xml`, and `pom.xml`.
 - **`practice-problems/day4/`** — HTML, DOM manipulation, events, AJAX, and jQuery practice pages (`index.html`, `dom.html`, `ajax.html`, `todolist.html`, etc.).
 
-### Projects
-- **`projects/day1/`** — `LibraryManagementSystem` (Java CLI application).
-- **`projects/day2/`** — `bookStore` (Maven WAR project with filters, listener, model, and servlets).
-- **`projects/day3/`** — `MarksCalculator` and `StudentRegistration` (Maven WAR projects).
-- **`projects/day4/`** — `miniproject.html`.
+### Assignments
+- **`assignments/day1/`** — `LibraryManagementSystem` (Java CLI application).
+- **`assignments/day2/`** — `bookStore` (Maven WAR project with filters, listener, model, and servlets).
+- **`assignments/day3/`** — `MarksCalculator` and `StudentRegistration` (Maven WAR projects).
+- **`assignments/day4/`** — `miniproject.html`.
 
 ## Adding New Days
 
 When starting a new internship day (for example, Day 5):
 
-1. Create `practice-problems/day5/` and/or `projects/day5/`.
-2. Add your practice problem or project files inside the corresponding day folder.
+1. Create `practice-problems/day5/` and/or `assignments/day5/`.
+2. Add your practice problem or assignment files inside the corresponding day folder.
 3. Commit and push from your local clone:
    ```bash
    git add .
-   git commit -m "Add day5 practice problems/project"
+   git commit -m "Add day5 practice problems/assignments"
    git push
    ```
