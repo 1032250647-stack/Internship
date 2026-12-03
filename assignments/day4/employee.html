@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Employee Details</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>Employee Details</h2>
+
+    <button id="btn">Fetch Employees</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#btn").click(function () {
+
+                $.ajax({
+
+                    url: "https://jsonplaceholder.typicode.com/users",
+                    method: "GET",
+
+                    success: function (data) {
+
+                        $.each(data, function (index, emp) {
+
+                            $("#result").append(
+                                "<p>Name: " + emp.name +
+                                "<br>Email: " + emp.email +
+                                "<br>City: " + emp.address.city +
+                                "</p><hr>"
+                            );
+
+                        });
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

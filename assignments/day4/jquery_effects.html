@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery Effects</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h2 id="heading">Welcome to jQuery Effects</h2>
+    <h2 id="heading1">hello </h2>
+    <button id="hide">Hide</button>
+    <button id="show">Show</button>
+    <button id="toggle">Toggle</button>
+    <button id="btn">Show / Hide Details</button>
+    <div id="content">
+        <h3>Internship Training</h3>
+        <p>Learning jQuery with practical examples.</p>
+    </div>
+    <script>
+        $(function () {
+            $("#hide").click(function () {
+                $("#heading").hide(1000);
+            });
+
+            $("#heading1").mouseenter(function () {
+                $(this).fadeOut(1000);
+            });
+            $("#show").click(function () {
+                $("#heading").show(1000);
+            });
+            $("#toggle").click(function () {
+                $("#heading").toggle(1000);
+            });
+            $("#btn").click(function () {
+                $("#content").slideToggle(1000);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Image Gallery</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 300px;
+            height: 200px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Image Gallery</h2>
+
+    <div id="gallery">
+        <img id="image" src="https://picsum.photos/id/1018/300/200">
+    </div>
+
+    <br>
+
+    <button id="fade">Fade Image</button>
+    <button id="slide">Slide Image</button>
+
+    <script>
+
+        $(function () {
+
+            // Fade effect
+            $("#fade").click(function () {
+                $("#gallery").fadeToggle(1000);
+            });
+
+            // Slide effect
+            $("#slide").click(function () {
+                $("#gallery").slideToggle(1000);
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

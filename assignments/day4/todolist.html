@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HTML Manipulation</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h1>To Do List</h1>
+    <ul id="list">
+        <li>Rice</li>
+        <li>Wheat</li>
+        <li>Sugar</li>
+        <li>Salt</li>
+    </ul>
+    <input type="text" id="task" placeholder="Enter your Item">
+    <br><br>
+    <button id="btn1">Add</button>
+    <button id="btn2">Remove</button>
+</body>
+<script>
+    $(function () {
+        $("#btn1").click(function () {
+            $("#list").append("<li>" + $("#task").val() + "</li>");
+
+        });
+        $("#btn2").click(function () {
+            $("#list li:last").remove();
+        });
+    }
+    );
+</script>
+</body>
+
+</html>

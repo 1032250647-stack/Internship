@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Product Listing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .product {
+            border: 1px solid black;
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>Product Listing</h2>
+
+    <button id="btn">Load Products</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#btn").click(function () {
+
+                $.ajax({
+
+                    url: "https://dummyjson.com/products",
+                    method: "GET",
+
+                    success: function (data) {
+
+                        $.each(data.products, function (index, product) {
+
+                            $("#result").append(
+                                "<div class='product'>" +
+                                "<h3>" + product.title + "</h3>" +
+                                "<p>Price: $" + product.price + "</p>" +
+                                "</div>"
+                            );
+
+                        });
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

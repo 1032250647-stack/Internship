@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My First jQuery Program</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h1>Welcome to jQuery</h1>
+    <button id="btn">Click Me</button>
+    <p>Hello !</p>
+    <p>I am young </p>
+    <p>Hello !</p>
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                $("h1").hide();
+                $("p").hide();
+            });
+        });
+    </script>
+</body>
+
+</html>

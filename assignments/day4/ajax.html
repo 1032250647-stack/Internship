@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AJAX Example</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>AJAX Data Loading</h2>
+    <button id="getBtn">Get Student</button>
+
+    <button id="postBtn">Add Student</button>
+
+    <div id="result"></div>
+
+    <div id="result"></div>
+
+    <script>
+        $(function () {
+            $("#getBtn").click(function () {
+
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users",
+                    method: "GET",
+                    success: function (data) {
+                        $("#result").text(data[1].name);
+                    }
+                });
+
+            });
+            $("#postBtn").click(function () {
+
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/posts",
+                    method: "POST",
+
+                    data: {
+                        name: "Tanishka",
+                        age: 20
+                    },
+
+                    success: function (response) {
+                        $("#result").text("Student submitted successfully!");
+                    }
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

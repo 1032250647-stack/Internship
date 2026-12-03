@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery Selectors</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h2 id="heading">Hello Students</h2>
+    <p class="info">Welcome to Internship</p>
+    <p class="info">I am Tansihka </p>
+    <button id="btn1">Change Heading</button>
+    <button id="btn2">Change Paragraph</button>
+    <button id="btn3">Change all</button>
+    <script>
+        $(function () {
+            $("#btn1").click(function () {
+                $("#heading").html("<i>This is my second year Internship training</i>");
+            });
+            $("#btn2").click(function () {
+                $(".info").css("color", "teal");
+            });
+            $("#btn3").click(function () {
+                $("*").css("color", "Red");
+            });
+        });
+    </script>
+</body>
+
+</html>

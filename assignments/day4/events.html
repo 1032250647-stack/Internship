@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>jQuery Events</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <h2 id="b">Move your mouse here</h2>
+    <input type="text" id="name" placeholder="Enter your name">
+    <br><br>
+    <button id="result">your name</button>
+    <button id="result2">your name</button>
+    <script>
+        $(function () {
+            $("#b").mouseenter(function () {
+                $(this).css("color", "red");
+
+            });
+            $("#b").mouseleave(function () {
+                $(this).css("color", "black");
+            });
+            $("#name").keyup(function () {
+                $("#result").text($(this).val());
+            });
+        });
+    </script>
+</body>
+
+</html>
