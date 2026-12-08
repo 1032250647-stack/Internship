@@ -1,0 +1,10 @@
+<c:if test="${not empty requestScope.success or not empty param.success}">
+    <div class="alert alert-success" role="status">
+        <c:out value="${not empty requestScope.success ? requestScope.success : param.success}"/>
+    </div>
+</c:if>
+<c:if test="${not empty requestScope.error or not empty param.error}">
+    <div class="alert alert-danger" role="alert">
+        <c:out value="${not empty requestScope.error ? requestScope.error : param.error}"/>
+    </div>
+</c:if>
