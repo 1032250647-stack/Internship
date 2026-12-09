@@ -21,3 +21,10 @@ Thumbs.db
 
 # Local credentials
 major-projects/Rentora/Rentora/src/main/resources/db.properties
+assignments/day8/HibernateMiniProject/src/main/resources/hibernate.cfg.xml
+practice-problems/day8/HibernatePracticals/src/main/resources/hibernate.cfg.xml
+practice-problems/day8/HibernatePracticals/src/main/resources/hibernate-practical3.cfg.xml
+practice-problems/day8/HibernatePracticals/src/main/resources/hibernate-practical4.cfg.xml
+practice-problems/day8/HibernatePracticals/src/main/resources/hibernate-practical5.cfg.xml
+practice-problems/day8/HibernatePracticals/src/main/resources/META-INF/persistence.xml
+practice-problems/day8/SpringDataJPA/src/main/resources/application.properties
