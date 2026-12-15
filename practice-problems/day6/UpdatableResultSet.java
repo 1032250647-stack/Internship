@@ -4,7 +4,7 @@ public class UpdatableResultSet {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/practice";
         String user = "root";
-        String password = "Kakuli#17";
+        String password = System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD");
         try {
             Connection conn = DriverManager.getConnection(url, user, password);
             Statement stmt = conn.createStatement(

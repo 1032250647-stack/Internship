@@ -9,7 +9,7 @@ public class DBConnection {
 
     private static final String USER = "root";
 
-    private static final String PASSWORD = "Kakuli#17";
+    private static final String PASSWORD = System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD");
 
     public static Connection getConnection() throws SQLException {
 

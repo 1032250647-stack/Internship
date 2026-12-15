@@ -1,0 +1,3 @@
+package com.college.entity;
+import jakarta.persistence.*; import jakarta.validation.constraints.NotBlank; import java.util.*; import com.fasterxml.jackson.annotation.JsonIgnore;
+@Entity @Table(name="departments") public class Department { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @NotBlank @Column(nullable=false,unique=true) private String name; @JsonIgnore @OneToMany(mappedBy="department") private List<Student> students=new ArrayList<>(); public Department(){} public Department(String name){this.name=name;} public Long getId(){return id;} public String getName(){return name;} public void setName(String n){name=n;} public List<Student> getStudents(){return students;} }

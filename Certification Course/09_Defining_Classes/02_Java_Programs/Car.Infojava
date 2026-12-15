@@ -1,0 +1,39 @@
+
+public class CarInfo {
+
+    private String brand;
+    private String model;
+    private int horsePower;
+
+    public static void main(String[] args) {
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setHorsePower(int horsePower) {
+        this.horsePower = horsePower;
+    }
+
+    public int getHorsePower() {
+        return horsePower;
+    }
+
+    @Override
+    public String toString() {
+        return brand + ":" + model + ":" + horsePower;
+    }
+}

@@ -1,0 +1,1 @@
+package com.college.dto; import jakarta.validation.constraints.*; public record StudentRequest(@NotBlank String name,@NotNull @DecimalMin("0.0") @DecimalMax("10.0") Double cgpa,@NotNull Long departmentId) {}

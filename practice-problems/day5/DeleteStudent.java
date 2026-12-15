@@ -6,7 +6,7 @@ class DeleteStudent {
         try {
             Connection con = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/studentdb",
-                    "root", "Kakuli#17");
+                    "root", System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD"));
             String sql = "DELETE FROM students WHERE id=?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setInt(1, 4);

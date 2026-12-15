@@ -8,7 +8,7 @@ public class DBConnection {
 
         String url = "jdbc:mysql://localhost:3306/studentdb";
         String username = "root";
-        String password = "Kakuli#17";
+        String password = System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD");
 
         return DriverManager.getConnection(url, username, password);
     }

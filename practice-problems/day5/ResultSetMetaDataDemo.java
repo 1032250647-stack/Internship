@@ -6,7 +6,7 @@ public class ResultSetMetaDataDemo {
             Connection con = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/studentdb",
                     "root",
-                    "Kakuli#17");
+                    System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD"));
 
             Statement st = con.createStatement();
 

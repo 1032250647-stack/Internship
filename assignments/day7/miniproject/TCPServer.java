@@ -1,73 +1,74 @@
-import java.net.*;
 import java.io.*;
+import java.net.*;
+import java.util.*;
+import java.util.concurrent.*;
 
-public class TCPClient {
+public class TCPServer {
+
+    private static final int PORT = 5000;
+    private static final Set<PrintWriter> clients = ConcurrentHashMap.newKeySet();
+
     public static void main(String[] args) {
-        try {
-            BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
-            System.out.print("Enter Server IP Address: ");
-            String serverIP = keyboard.readLine();
-            Socket socket = new Socket(serverIP, 5000);
-            BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-            System.out.print("Enter your name: ");
-            String name = keyboard.readLine();
-            if (name == null || name.trim().isEmpty()) {
-                System.out.println("Name cannot be empty.");
-                socket.close();
-                return;
+        System.out.println("Group Chat Server started on port " + PORT + "...");
+        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
+            while (true) {
+                Socket socket = serverSocket.accept();
+                new Thread(new ClientHandler(socket)).start();
             }
-            out.println(name);
-            System.out.println("--------------------------");
-            System.out.println("Connected to Group Chat!");
-            System.out.println("Type exit to leave.");
-            System.out.println("--------------------------");
+        } catch (IOException e) {
+            System.out.println("Server error: " + e.getMessage());
+        }
+    }
 
-            Thread receiver = new Thread(() -> {
+    private static void broadcast(String message) {
+        for (PrintWriter writer : clients) {
+            writer.println(message);
+        }
+    }
 
+    private static class ClientHandler implements Runnable {
+        private final Socket socket;
+
+        ClientHandler(Socket socket) {
+            this.socket = socket;
+        }
+
+        @Override
+        public void run() {
+            String name = "Unknown";
+            PrintWriter out = null;
+            try (
+                BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+                PrintWriter writer = new PrintWriter(socket.getOutputStream(), true)
+            ) {
+                out = writer;
+                name = in.readLine();
+                if (name == null || name.trim().isEmpty()) {
+                    return;
+                }
+                clients.add(out);
+                System.out.println(name + " joined from " + socket.getRemoteSocketAddress());
+                broadcast(name + " joined the chat.");
+
+                String message;
+                while ((message = in.readLine()) != null) {
+                    if (message.equalsIgnoreCase("exit")) {
+                        break;
+                    }
+                    broadcast(name + ": " + message);
+                }
+            } catch (IOException e) {
+                System.out.println("Connection error for " + name + ": " + e.getMessage());
+            } finally {
+                if (out != null) {
+                    clients.remove(out);
+                    broadcast(name + " left the chat.");
+                }
                 try {
-
-                    String message;
-
-                    while ((message = in.readLine()) != null) {
-                        System.out.println(message);
-                    }
-
-                } catch (Exception e) {
-
-                    if (!socket.isClosed()) {
-                        System.out.println("Connection lost.");
-                    }
-
-                } finally {
-                    try {
-                        socket.close();
-                    } catch (Exception e) {
-                        System.out.println(e);
-                    }
-                }
-            });
-
-            receiver.start();
-
-            String message;
-
-            while (!socket.isClosed() &&
-                    (message = keyboard.readLine()) != null) {
-
-                out.println(message);
-
-                if (message.equalsIgnoreCase("exit")) {
-                    break;
+                    socket.close();
+                } catch (IOException ignored) {
                 }
             }
-
-            socket.close();
-
-            System.out.println("Disconnected from chat.");
-
-        } catch (Exception e) {
-            System.out.println(e);
         }
     }
 }

@@ -6,7 +6,7 @@ public class ExecuteMethods {
 
         String url = "jdbc:mysql://localhost:3306/practice";
         String user = "root";
-        String password = "Kakuli#17";
+        String password = System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD");
 
         try {
             // Establish connection

@@ -8,7 +8,7 @@ class InsertStudent {
 
             Connection con = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/studentdb",
-                    "root", "Kakuli#17");
+                    "root", System.getenv().getOrDefault("DB_PASSWORD", "YOUR_MYSQL_PASSWORD"));
 
             String sql = "INSERT INTO students VALUES(?,?,?,?)";
 

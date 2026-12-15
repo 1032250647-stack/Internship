@@ -1,0 +1,3 @@
+package com.college.repository;
+import com.college.entity.Student; import org.springframework.data.domain.*; import org.springframework.data.jpa.repository.*; import org.springframework.data.repository.query.Param; import java.util.*;
+public interface StudentRepository extends JpaRepository<Student,Long>{ @Query("select distinct s from Student s join fetch s.department left join fetch s.courses") List<Student> findAllWithDetails(); @Query("select s from Student s join s.department d where (:search='' or lower(s.name) like lower(concat('%',:search,'%'))) and (:dept is null or d.id=:dept)") Page<Student> search(@Param("search") String search,@Param("dept") Long dept,Pageable pageable); }

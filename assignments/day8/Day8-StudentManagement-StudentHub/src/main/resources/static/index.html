@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StudentHub</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>StudentHub</h1>
+    <p>Student Management Dashboard</p>
+    <span id="status">Connecting…</span>
+  </header>
+
+  <main>
+    <section class="cards">
+      <article><b id="students">—</b><small>Students</small></article>
+      <article><b id="departments">—</b><small>Departments</small></article>
+      <article><b id="courses">—</b><small>Courses</small></article>
+    </section>
+
+    <section class="panel">
+      <h2>Add Student</h2>
+      <form id="add-form" class="filters" onsubmit="addStudent(event)">
+        <input id="name" placeholder="Student name" required>
+        <input id="cgpa" type="number" step="0.01" min="0" max="10" placeholder="CGPA (0 - 10)" required>
+        <select id="newDept" required>
+          <option value="">Select department</option>
+        </select>
+        <select id="newCourse">
+          <option value="">Course (optional)</option>
+        </select>
+        <button type="submit">Add Student</button>
+      </form>
+      <p id="form-msg" class="msg"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Students</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search by name">
+        <select id="dept"><option value="">All departments</option></select>
+        <button onclick="load()">Search</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>CGPA</th>
+              <th>Courses</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="page"></p>
+    </section>
+  </main>
+</body>
+</html>
